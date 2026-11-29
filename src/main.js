@@ -1,0 +1,11 @@
+import { initAnimations } from './scripts/animations.js';
+import { initBooking } from './scripts/booking.js';
+import { initGallery, initServicesPreview } from './scripts/gallery.js';
+import { initNavigation } from './scripts/navigation.js';
+import { initPrices } from './scripts/accordion.js';
+initNavigation();
+initServicesPreview();
+initGallery();
+initPrices();
+initBooking();
+initAnimations();

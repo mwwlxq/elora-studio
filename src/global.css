@@ -1,0 +1,25 @@
+:root {
+  --paper:#f6f2e9; --ink:#20392e; --muted:#55655a; --line:#c7c8ba;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Manrope',Arial,sans-serif;
+  --width: min(88%, 1280px);
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth; scroll-padding-top:88px; scrollbar-gutter:stable}
+body {margin:0; background:var(--paper); color:var(--ink); font:400 1rem/1.6 var(--sans)}
+body:has(dialog[open]) {overflow:hidden}
+h1,h2,h3,p,figure,ul {margin:0}
+h1,h2,h3 {font:500 1em/1.02 var(--serif); letter-spacing:-.04em}
+h1 {font-size:clamp(4rem,8.4vw,8rem)}
+h2 {font-size:clamp(2.75rem,5.2vw,5rem)}
+p {max-width:60ch}
+button,input,select {font:inherit; color:inherit}
+button,a {touch-action:manipulation}
+button {cursor:pointer}
+a {color:inherit}
+img {display:block; max-width:100%; object-fit:cover}
+button {background:none; border:0; padding:0}
+:focus-visible {outline:3px solid #ab683e; outline-offset:3px}
+[hidden] {display:none!important}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {scroll-behavior:auto!important; animation:none!important; transition:none!important}
+}

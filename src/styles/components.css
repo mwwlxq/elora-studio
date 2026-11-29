@@ -1,0 +1,123 @@
+/* Шапка: чистая непрозрачная поверхность, без стеклянных эффектов. */
+.header{position:sticky;top:0;z-index:30;background:var(--bg-cream);border-bottom:1px solid var(--line)}
+.header-inner{max-width:var(--max);padding:20px var(--gutter);margin:auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
+.logo{width:fit-content;font:400 37px/.9 var(--heading);letter-spacing:.13em;white-space:nowrap}
+.logo span{display:block;font:500 9px/1.8 var(--body);letter-spacing:.24em;margin-top:6px}
+.navigation{display:flex;align-items:center;gap:clamp(14px,2.4vw,34px);font-size:13px}
+.navigation a{display:block;white-space:nowrap;padding-block:12px;transition:opacity 200ms ease-out}
+.navigation a:hover{opacity:.72}
+.nav-group{position:relative}
+.nav-group>a::after{content:'⌄';margin-left:5px;font-size:11px}
+.nav-dropdown{position:absolute;top:100%;left:-16px;min-width:208px;background:var(--bg-cream);padding:7px 16px;border:1px solid var(--line);box-shadow:0 12px 24px #1e2a220c;visibility:hidden;opacity:0;transform:translateY(5px);transition:opacity 200ms ease-out,transform 200ms ease-out,visibility 200ms ease-out}
+.nav-dropdown a{padding:10px 0;white-space:normal}
+.nav-group:hover .nav-dropdown,.nav-group:focus-within .nav-dropdown{visibility:visible;opacity:1;transform:none}
+.header-book{justify-self:end;padding:6px 0;border:0;border-bottom:1px solid currentColor;background:none;font-size:13px;white-space:nowrap}
+.menu-toggle{display:none}
+/* 01 — главный разворот */
+.hero{padding-top:30px;padding-bottom:30px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,.90fr) minmax(0,1.10fr);gap:clamp(24px,5vw,78px);align-items:center;padding-block:36px 22px}
+.hero-copy{min-width:0;padding-bottom:26px}
+.hero-copy .overline{margin-bottom:24px}
+.hero-description{margin-top:24px;max-width:430px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.hero-visual{position:relative;min-width:0;padding:0 1% 28px 6%}
+.hero-portrait{width:100%;height:clamp(390px,41vw,610px);overflow:hidden;border-radius:50% 50% 0 0}
+.hero-portrait img{object-position:50% 40%}
+.hero-detail{position:absolute;bottom:58px;left:0;width:31%;aspect-ratio:1;overflow:hidden;border-radius:50%;box-shadow:0 7px 20px #1e2a2215}
+.hero-detail img{object-position:52% 35%}
+.hero-visual .image-note{position:absolute;bottom:0;right:1%;font-size:10px;letter-spacing:.1em}
+.hero-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:17px;font-size:11px;letter-spacing:.09em}
+.hero-foot a{font-size:12px;letter-spacing:0}
+/* 02 — тёмный блок студии */
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:7%;align-items:center;margin:44px 0 48px}
+.about-description{max-width:465px;margin-top:24px;color:var(--text-light)}
+.about-photo{aspect-ratio:1.43;overflow:hidden;border-radius:50% 50% 0 0}
+.about-photo img{object-position:50% 50%}
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.values>div{border-top:1px solid var(--line-light);padding-top:18px}
+.value-num{display:block;font:400 clamp(3rem,5vw,4.8rem)/1 var(--heading);margin-bottom:10px}
+.values h3{font-size:clamp(1.5rem,2.1vw,2rem);margin-bottom:6px}
+.values p{font-size:13px;line-height:1.6}
+/* 03 — каталог */
+.services-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:9%;align-items:start;margin-top:38px}
+.services-left{min-width:0}
+.service-intro{max-width:420px;margin:20px 0 34px}
+.service-list{border-bottom:1px solid var(--line)}
+.service-item{display:grid;grid-template-columns:32px minmax(0,1fr) 24px;align-items:center;gap:12px;padding:21px 8px 21px 0;border-top:1px solid var(--line);transition:background 200ms ease-out,color 200ms ease-out,padding 200ms ease-out}
+.service-item.is-active,.service-item:hover{background:rgba(184,155,114,.13);padding-left:8px}
+.service-num{font-size:11px;font-weight:500;letter-spacing:.1em;font-family:var(--body)}
+.service-name{font:400 clamp(1.75rem,3vw,2.65rem)/1.13 var(--heading)}
+.service-name small{display:block;font:400 12px/1.6 var(--body);margin-top:5px}
+.service-arrow{font:400 21px/1 var(--body);text-align:center}
+.service-prices-link{margin-top:23px}
+.service-preview{position:sticky;top:110px;min-width:0;max-width:clamp(300px,calc((100vh - 295px) * .8),440px);width:100%;justify-self:center}
+.preview-photo{width:100%;aspect-ratio:4/5;overflow:hidden;border-radius:12px}
+.preview-photo img{object-position:center 42%}
+.preview-info{padding-top:20px}
+.preview-title-row{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+.preview-title-row h3{font-size:clamp(1.7rem,2.5vw,2.5rem)}
+.preview-price{font-size:14px;font-weight:500;white-space:nowrap}
+.preview-info>p{margin:12px 0 18px;font-size:15px}
+.mobile-service-panel{display:none}
+/* 04 — манифест */
+.manifesto{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.manifesto-inner{min-height:min(850px,100svh);padding-block:36px 40px;display:flex;flex-direction:column;justify-content:space-between}
+.manifesto-center{text-align:center;padding:clamp(56px,8vw,120px) 0}
+.manifesto-center h2{font-size:clamp(2.8rem,6.5vw,6.6rem);line-height:1.12}
+.portal{display:inline-block;width:clamp(76px,11vw,160px);height:clamp(58px,7.6vw,112px);vertical-align:middle;object-fit:cover;border-radius:50% 50% 0 0;margin:0 .04em .12em}
+.manifesto-meta{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:28px;border-top:1px solid var(--line);padding-top:20px}
+.manifesto-meta p{font-size:14px;line-height:1.5}
+.manifesto-meta p span{display:block;font-size:10px;letter-spacing:.12em;margin-bottom:7px}
+/* 05 — редакционная галерея */
+.gallery-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;margin:34px 0}
+.gallery-filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.gallery-filters button{border:1px solid var(--line-light);border-radius:24px;padding:9px 17px;font-size:13px;background:transparent;color:inherit;transition:background 200ms ease-out,color 200ms ease-out,border-color 200ms ease-out}
+.gallery-filters button:hover{border-color:var(--text-light)}
+.gallery-filters .is-active{background:var(--accent-gold);color:var(--text-olive);border-color:var(--accent-gold)}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.gallery-editorial{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(2,clamp(185px,20vw,290px));gap:24px}
+.gallery-card{display:flex;flex-direction:column;min-width:0;min-height:0;gap:10px;background:none;color:inherit;border:0;padding:0;text-align:left;transition:transform 200ms ease-out}
+.gallery-card:hover{transform:scale(1.02)}
+.gallery-image{display:block;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:12px}
+.gallery-editorial .gallery-card:first-child{grid-row:span 2}
+.gallery-editorial .gallery-image{flex:1 1 0;min-height:0;aspect-ratio:auto}
+.gallery-editorial .gallery-card:nth-child(3){padding-top:16px}
+.gallery-editorial .gallery-card:nth-child(4){padding-top:12px}
+.gallery-caption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 8px;width:100%;font-size:10px;line-height:1.4}
+.gallery-caption span:first-child{letter-spacing:.1em;text-transform:uppercase}
+.gallery-caption span:last-child{font-size:11px}
+/* 06 — прайс */
+.prices-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start;gap:7%;margin-top:40px}
+.prices-copy>p{max-width:400px;margin-top:22px}
+.prices-copy .fine-print{margin-top:18px;font-size:12px}
+.price-list{border-bottom:1px solid var(--line);min-width:0}
+.price-toggle{display:grid;grid-template-columns:24px minmax(0,1fr) auto 20px;gap:14px;align-items:center;width:100%;padding:22px 0;text-align:left;border:0;border-top:1px solid var(--line);background:transparent;font:400 clamp(1.35rem,2.4vw,2rem)/1.15 var(--heading);transition:background 200ms ease-out}
+.price-toggle:hover,.price-toggle[aria-expanded=true]{background:rgba(184,155,114,.13)}
+.price-from{font:400 12px/1.4 var(--body);white-space:nowrap}
+.price-icon{font:400 20px/1 var(--body);text-align:center}
+.price-panel{overflow:hidden}
+.price-inner{padding:0 0 12px 38px}
+.price-row{display:grid;grid-template-columns:minmax(0,1fr) auto 16px;align-items:center;gap:14px;width:100%;border:0;border-top:1px solid var(--line);padding:15px 3px;background:none;text-align:left;font-size:14px;transition:background 200ms ease-out}
+.price-row:hover{background:#b89b721c}
+.price-amount{white-space:nowrap}
+/* 07 — подвал */
+.footer{border-top:1px solid var(--line)}
+.footer-inner{padding-block:40px 23px}
+.footer-main{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
+.footer-logo{font-size:clamp(40px,5.5vw,74px)}
+.footer-links{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13px;justify-content:center}
+.footer-links a:hover{opacity:.7}
+.footer-main>.text-link{justify-self:end}
+.footer-meta{display:flex;justify-content:space-between;gap:18px;font-size:10px;line-height:1.5;margin-top:34px;padding-top:16px;border-top:1px solid var(--line)}
+/* Нативные диалоги */
+dialog{width:min(480px,calc(100% - 28px));max-height:calc(100dvh - 32px);padding:32px;border:1px solid var(--line);background:var(--bg-cream);color:var(--text-olive);overflow:auto}
+dialog::backdrop{background:#1e2a228c}
+dialog form{display:grid;gap:16px}
+dialog h2{font-size:2.6rem}
+dialog p{font-size:13px}
+dialog label{display:grid;gap:6px;font-size:13px}
+dialog input,dialog select{width:100%;min-width:0;padding:11px;background:transparent;border:1px solid var(--line);font-size:16px}
+.close{position:absolute;top:8px;right:10px;border:0;background:var(--bg-cream);color:var(--text-olive);width:38px;height:38px;font-size:28px;line-height:1}
+#lightbox{width:min(850px,calc(100% - 30px));padding:16px}
+#lightbox img{height:auto;max-height:75dvh;object-fit:contain}
+#lightbox p{margin-top:9px}
